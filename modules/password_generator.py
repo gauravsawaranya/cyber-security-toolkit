@@ -1,44 +1,55 @@
 import random
 import string
 
+
 def generate_password():
 
     print("\n========== PASSWORD GENERATOR ==========\n")
 
-    try:
-        length = int(input("Enter password length: "))
+    while True:
 
-        if length < 4:
-            print("\nPassword length should be at least 4.")
-            return
+        try:
+            length = int(input("Enter Password Length : "))
 
-        uppercase = input("Include Uppercase? (y/n): ").lower() == "y"
-        lowercase = input("Include Lowercase? (y/n): ").lower() == "y"
-        numbers = input("Include Numbers? (y/n): ").lower() == "y"
-        symbols = input("Include Symbols? (y/n): ").lower() == "y"
+            if length < 4:
+                print("\nPassword length must be at least 4.\n")
+                continue
 
-        characters = ""
+            break
 
-        if uppercase:
-            characters += string.ascii_uppercase
+        except ValueError:
+            print("\nPlease enter a valid number.\n")
 
-        if lowercase:
-            characters += string.ascii_lowercase
+    uppercase = input("Include Uppercase (Y/N): ").strip().lower() == "y"
+    lowercase = input("Include Lowercase (Y/N): ").strip().lower() == "y"
+    numbers = input("Include Numbers (Y/N): ").strip().lower() == "y"
+    symbols = input("Include Symbols (Y/N): ").strip().lower() == "y"
 
-        if numbers:
-            characters += string.digits
+    characters = ""
 
-        if symbols:
-            characters += string.punctuation
+    if uppercase:
+        characters += string.ascii_uppercase
 
-        if characters == "":
-            print("\nSelect at least one option.")
-            return
+    if lowercase:
+        characters += string.ascii_lowercase
 
-        password = "".join(random.choice(characters) for _ in range(length))
+    if numbers:
+        characters += string.digits
 
-        print("\nGenerated Password\n")
-        print(password)
+    if symbols:
+        characters += string.punctuation
 
-    except ValueError:
-        print("\nPlease enter a valid number.")
+    if characters == "":
+        print("\nERROR : Select at least one character type.")
+        input("\nPress Enter to continue...")
+        return
+
+    password = "".join(random.choice(characters) for _ in range(length))
+
+    print("\n" + "=" * 50)
+    print("Generated Password")
+    print("=" * 50)
+    print(password)
+    print("=" * 50)
+
+    input("\nPress Enter to continue...")

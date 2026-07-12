@@ -75,9 +75,9 @@ while True:
     elif choice == "9":
         clear()
         print(Fore.GREEN + """
-========================================
+============================================================
 
-CYBER SECURITY TOOLKIT
+            CYBER SECURITY TOOLKIT
 
 Developer:
 Gaurav Kumar Pandey
@@ -92,13 +92,14 @@ https://github.com/gauravsawaranya
 LinkedIn:
 https://linkedin.com/in/gauravsawaranya
 
-========================================
+============================================================
 """)
-        input("Press Enter to continue...")
+        input("\nPress Enter to continue...")
 
     elif choice == "0":
         print(Fore.GREEN + "\nGoodbye!\n")
         break
 
     else:
-        input(Fore.RED + "\nInvalid Choice!\nPress Enter...")
+        print(Fore.RED + "\nInvalid Choice!")
+        input("\nPress Enter to continue...")
